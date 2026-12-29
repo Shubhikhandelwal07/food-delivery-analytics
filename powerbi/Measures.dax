@@ -1,0 +1,59 @@
+// Total Orders
+Total Orders = DISTINCTCOUNT(Orders[Order_ID])
+
+// Total Order Value
+Total Order Value = SUM(Orders[Order_Value_INR])
+
+// Average Order Value
+Average Order Value = DIVIDE([Total Order Value], [Total Orders])
+
+// Completed Orders
+Completed Orders = CALCULATE([Total Orders], KEEPFILTERS(Orders[Order_Status] IN {"Delivered", "Late"})) + 0
+
+// Completed Order Value
+Completed Order Value = CALCULATE([Total Order Value], KEEPFILTERS(Orders[Order_Status] IN {"Delivered", "Late"}))
+
+// Completion Rate
+Completion Rate = DIVIDE([Completed Orders],[Total Orders])
+
+// Cancellation Rate
+Cancellation Rate = DIVIDE(CALCULATE([Total Orders], KEEPFILTERS(Orders[Order_Status]="Cancelled")) + 0,[Total Orders])
+
+// Late Orders
+Late Orders = CALCULATE([Total Orders], KEEPFILTERS(Orders[Order_Status]="Late")) + 0
+
+// Late Delivery Rate
+Late Delivery Rate = DIVIDE([Late Orders],[Completed Orders])
+
+// Average Customer Rating
+Average Customer Rating = CALCULATE(AVERAGE(Orders[Customer_Rating]), KEEPFILTERS(Orders[Order_Status] IN {"Delivered", "Late"}))
+
+// Average Delivery Time
+Average Delivery Time = CALCULATE(AVERAGE(Orders[Delivery_Time_Min]), KEEPFILTERS(Orders[Order_Status] IN {"Delivered", "Late"}))
+
+// Average Prep Time
+Average Prep Time = CALCULATE(AVERAGE(Orders[Prep_Time_Min]), KEEPFILTERS(Orders[Order_Status] IN {"Delivered", "Late"}))
+
+// Active Customers
+Active Customers = CALCULATE(DISTINCTCOUNT(Orders[Customer_ID]), KEEPFILTERS(Orders[Order_Status] IN {"Delivered", "Late"})) + 0
+
+// Repeat Customers
+Repeat Customers = COUNTROWS(FILTER(VALUES(Orders[Customer_ID]), [Completed Orders] >= 2)) + 0
+
+// One-Time Customers
+One-Time Customers = [Active Customers] - [Repeat Customers]
+
+// Repeat Customer Rate
+Repeat Customer Rate = DIVIDE([Repeat Customers], [Active Customers])
+
+// Average Spend Per Customer
+Average Spend Per Customer = DIVIDE([Completed Order Value], [Active Customers])
+
+// Promotion Usage Rate
+Promotion Usage Rate = DIVIDE(CALCULATE([Completed Orders], KEEPFILTERS(Orders[Discount_INR] > 0)), [Completed Orders])
+
+// Total Discounts
+Total Discounts = CALCULATE(SUM(Orders[Discount_INR]), KEEPFILTERS(Orders[Order_Status] IN {"Delivered", "Late"}))
+
+// Discount Per Order
+Discount Per Order = DIVIDE([Total Discounts], [Completed Orders])
