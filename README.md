@@ -1,43 +1,160 @@
 # Food Delivery Analytics
 
-**Shubhi Khandelwal** · Power BI, DAX, Excel and JavaScript
+### Exploring Customer Behaviour and Delivery Performance
 
-How often do customers come back, and what happens to ratings when food arrives late? I explored 1,000 simulated orders from 25 restaurants across six Indian cities between January and June 2026.
+[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-D95232?style=for-the-badge&logo=github&logoColor=white)](https://shubhikhandelwal07.github.io/food-delivery-analytics/)
+![Power BI](https://img.shields.io/badge/Power_BI-E6AC29?style=for-the-badge&logo=powerbi&logoColor=white)
+![Excel](https://img.shields.io/badge/Excel-287A56?style=for-the-badge&logo=microsoftexcel&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-374151?style=for-the-badge&logo=javascript&logoColor=white)
 
-[Dashboard source](index.html) · [Power BI template](powerbi/Food_Delivery_Analytics.pbit) · [DAX measures](powerbi/Measures.dax) · [Presentation](docs/Food_Delivery_Insights.pptx) · [Workbook](data/Food_Delivery_PowerBI_Dataset.xlsx)
+How does delivery time influence customer satisfaction?
+How frequently do customers return, and how often are
+promotional offers used?
 
-![Orders dashboard showing monthly food subtotals, restaurant cities, cuisine and payment choices](docs/orders.png)
+I explored these questions through **1,000 simulated food delivery
+orders across 25 restaurants and six Indian cities**, covering
+January to June 2026.
 
-## What stood out
+The project combines Power BI reporting with an interactive
+web dashboard to examine purchasing behaviour, delivery delays
+and operational performance.
 
-- **Order value fell 22.6% from March to April.** Orders dropped from 197 to 149, while average order value rose from ₹434.77 to ₹444.64.
-- **Late deliveries averaged 2.98 stars**, compared with 4.17 for on-time deliveries. The gap suggests investigating delays. The data alone cannot explain the difference in ratings.
-- **188 of 198 active customers ordered at least twice.** This six-month repeat rate depends on the selected period. A monthly rate counts customers with two or more completed orders in that month.
-- **544 deliveries included a discount.** Discounts totalled ₹24,484. Measuring whether an offer generated extra orders would require a comparison group.
+[Live Dashboard](https://shubhikhandelwal07.github.io/food-delivery-analytics/) ·
+[Power BI Template](powerbi/Food_Delivery_Analytics.pbit) ·
+[DAX Measures](powerbi/Measures.dax) ·
+[Dataset](data/Food_Delivery_PowerBI_Dataset.xlsx) ·
+[Presentation](docs/Food_Delivery_Insights.pptx)
 
-[Delivery view](docs/delivery.png) · [Customers and offers](docs/customers.png)
+---
 
-## Explore locally
+## Dashboard Preview
 
-Open **index.html** in a browser. No server or installation is needed. Pick a city and month, then switch between Orders, Delivery and Customers & offers. Charts marked “All cities” or “All six months” retain the comparison group. Reset clears the filters.
+### Interactive Web Dashboard
 
-Open **powerbi/Food_Delivery_Analytics.pbit** in Power BI Desktop and let the embedded queries load. Save a local PBIX copy. The template uses native visuals and page-level filters. The web version has its own JavaScript calculations, illustrated headers and theme switcher. Both use a snapshot of the same data. Editing the workbook will not refresh either snapshot.
+[![Food Delivery Dashboard](./docs/orders.png)](./docs/orders.png)
 
-## How the numbers work
+| Power BI Report | Delivery Performance |
+|:---:|:---:|
+| [![Power BI](./docs/power-bi.png)](./docs/power-bi.png) | [![Delivery Analytics](./docs/delivery.png)](./docs/delivery.png) |
 
-| Metric | Calculation | Jan–Jun |
-|---|---|---:|
-| Total order value | Food subtotal before fees and discounts, including cancellations | ₹4,39,893 |
-| Completed order value | Food subtotal for Delivered and Late | ₹4,13,000 |
-| Completion | 937 completed / 1,000 placed | 93.70% |
-| Late delivery | 63 late / 937 completed | 6.72% |
-| Average delivery time | Mean minutes across completed orders | 28.66 |
-| Discount usage | 544 discounted / 937 completed | 58.06% |
+*Click any preview to view it in full resolution.*
 
-The dataset treats **Late** as delivered late and **Delivered** as on time. Order value does not measure platform revenue. City refers to the restaurant. All customers and transactions are fictional.
+---
 
-The model links Orders to Customers, Restaurants, Delivery_Zones, Promotions and Date_Table. Order_Items contains 2,599 lines. I calculate order totals on Orders so a multi-item basket contributes its value once.
+## Performance Overview
 
-## Checks
+| Key Performance Indicator | Result |
+|---|---:|
+| Total Orders | 1,000 |
+| Total Order Value | ₹4,39,893 |
+| Completed Order Value | ₹4,13,000 |
+| Order Completion Rate | 93.70% |
+| Late Delivery Rate | 6.72% |
+| Average Delivery Time | 28.66 minutes |
+| Repeat Customer Rate | 94.95% |
+| Promotion Usage Rate | 58.06% |
+| Average Customer Rating | 4.09 / 5 |
 
-The web report was tested at 390 and 1,366 pixels across 147 combinations of view, city and month. The template's embedded rows, relationships and field references were checked programmatically. Power BI Desktop rendering remains unverified.
+## Key Findings
+
+### Delivery delays and customer satisfaction
+
+Late deliveries received an average rating of **2.98 out of 5**,
+compared with **4.17 for on-time deliveries**.
+
+The 1.19-point difference suggests that delivery reliability
+is worth investigating further when evaluating customer
+satisfaction.
+
+### Order value and purchasing patterns
+
+Total order value declined by **22.6% between March and April**.
+
+Order volume decreased from 197 to 149, while average order
+value increased from ₹434.77 to ₹444.64. The decline was
+therefore primarily associated with fewer orders.
+
+### Customer retention
+
+Of the 198 active customers, **188 placed at least two orders**
+during the six-month observation period.
+
+### Promotional offers
+
+544 completed orders included a discount, accounting for
+**₹24,484 in total discounts**. Evaluating whether these offers
+generated additional purchases would require further analysis.
+
+---
+
+## Dashboard Structure
+
+| Report Page | Analysis |
+|---|---|
+| Orders | Monthly trends, city-wise performance, cuisine preferences and payment methods |
+| Delivery | Delivery duration, cancellations, delays and customer ratings |
+| Customers & Offers | Repeat purchases, promotional usage and customer engagement |
+
+[Explore Customer Analytics](./docs/customers.png)
+
+## Data Modelling and DAX
+
+The Power BI report uses a relational model connecting
+seven tables and **20 DAX measures**.
+
+| Table | Purpose |
+|---|---|
+| Orders | Transaction and order-level metrics |
+| Order_Items | Individual products within each order |
+| Customers | Customer information |
+| Restaurants | Restaurant and cuisine details |
+| Delivery_Zones | Geographical information |
+| Promotions | Discount and promotional details |
+| Date_Table | Time-based analysis |
+
+The dataset contains 2,599 individual order-item records.
+Order values are calculated at the order level to avoid
+double-counting transactions containing multiple items.
+
+[View DAX Measures](powerbi/Measures.dax)
+
+## Technology Stack
+
+`Power BI` `DAX` `Microsoft Excel` `JavaScript` `HTML` `CSS`
+
+## Explore the Project
+
+### Interactive Dashboard
+
+Open the [live dashboard](https://shubhikhandelwal07.github.io/food-delivery-analytics/)
+or launch `index.html` locally in a browser.
+
+Filter by city and month, switch between report pages
+and explore individual performance indicators.
+
+### Power BI
+
+1. Download the Power BI template from the repository.
+2. Open the `.pbit` file in Power BI Desktop.
+3. Allow the embedded queries to load.
+4. Explore the report pages and DAX measures.
+
+## Data and Limitations
+
+All transactions, restaurants and customers are simulated.
+
+The analysis demonstrates business intelligence techniques
+using fictional data. Observed relationships do not establish
+causation or represent the performance of an actual delivery
+platform.
+
+Order value represents food subtotals before fees and discounts.
+It should not be interpreted as platform revenue.
+
+---
+
+**Shubhi Khandelwal**  
+B.Tech Artificial Intelligence & Data Science · NMIMS Indore
+
+[LinkedIn](https://www.linkedin.com/in/shubhi-khandelwal-a6811636a/) ·
+[GitHub](https://github.com/Shubhikhandelwal07)
